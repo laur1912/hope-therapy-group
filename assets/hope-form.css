@@ -19,3 +19,7 @@
 .hope-lp .hsf-note a{color:var(--hp-purple-dk);}
 .hope-lp .hsf-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;}
 @media (max-width:480px){.hope-lp .hsf-2{grid-template-columns:1fr;}}
+
+.hope-lp .hsf-note p{margin:0 0 8px;}
+.hope-lp .hsf-consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--hp-muted);margin:0 0 8px;}
+.hope-lp .hsf-consent input{margin-top:3px;flex:none;}

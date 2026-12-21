@@ -5,14 +5,14 @@
  * https://developers.hubspot.com/docs/api-reference/legacy/marketing/forms/v3-legacy/submit-data-unauthenticated
  * After HubSpot answers 200 the visitor goes to /thank-you, where the Google Ads conversion fires.
  *
- * Versions: A (default) contact fields + "What can we help with?"; B adds insurance and location;
+ * Versions: A contact fields + "What can we help with?"; B (default since Dec 21) adds insurance and location;
  * C is two steps (contact first, optional details second). Preview any version with ?form=a|b|c.
  * To change the live version, edit DEFAULT_VERSION below.
  */
 (function () {
   "use strict";
 
-  var DEFAULT_VERSION = "a";
+  var DEFAULT_VERSION = "b"; // Lauren picked B, Dec 21 2026
 
   var HS = {
     url: "https://api.hsforms.com/submissions/v3/integration/submit/40846835/fa436dcb-1af2-41e6-8a47-5df843ba58cf"
@@ -28,32 +28,40 @@
     lastname: "lastname",
     email: "email",
     phone: "phone",
-    help: null,       // CONFIRM: internal name of "Type of Therapy"
-    insurance: null,  // CONFIRM: internal name of "Insurance"
-    location: null    // CONFIRM: internal name of "Which location would you prefer"
+    // Read from the live HubSpot form on Dec 21 2026 (checkbox fields take one value here).
+    help: "type_of_therapy",
+    insurance: "insurance1",
+    location: "which_location_would_you_prefer"
   };
 
-  // [label shown, value sent to HubSpot]. CONFIRM the values against the form definition.
+  // [label shown, value sent to HubSpot]. Values are HubSpot's own option values, read from the
+  // live form Dec 21 2026 (including its spelling "Evermonth"). Choices HubSpot has no option for
+  // are sent as "Other"; "Self-pay" is sent as HubSpot's "No" (no insurance).
   var HELP = [
     ["Individual therapy", "Individual"],
     ["Couples or marriage", "Couples"],
-    ["Child or teen", "Child/Adolescent/Teen"],
+    ["Child or teen", "Child/Adolescent"],
     ["Family", "Family"],
     ["I'm not sure yet", "I don't know"]
   ];
   var INSURANCE = [
-    ["Aetna", "Aetna"], ["Blue Shield (Magellan)", "Blue Shield (Magellan)"], ["Blue Shield of CA", "Blue Shield of CA"],
-    ["Community Health Group (CHG)", "Community Health Group (CHG)"], ["Evernorth (formerly Cigna)", "Evernorth (formerly Cigna)"],
+    ["Aetna", "Aetna"], ["Blue Shield (Magellan)", "Blue Shield (Magellan)"], ["Blue Shield of CA", "Blue Shield of CA (Commercial)"],
+    ["Community Health Group (CHG)", "Other"], ["Evernorth (formerly Cigna)", "Evermonth (formerly Cigna)"],
     ["Kaiser", "Kaiser"], ["Lyra", "Lyra"], ["MHN", "MHN"], ["Modern Health", "Modern Health"],
     ["Optum (formerly UHC)", "Optum (formerly UHC)"], ["Tricare", "Tricare"], ["Triwest", "Triwest"],
-    ["Self-pay", "Self-pay"], ["Plan not listed", "Plan not listed"]
+    ["Self-pay", "No"], ["Plan not listed", "Other"]
   ];
   var LOCATION = [
     ["Online (telehealth)", "Telehealth"], ["Clairemont", "Clairemont"], ["Eastlake", "Eastlake"],
     ["Rancho Bernardo", "Rancho Bernardo"], ["Los Angeles (Sherman Oaks)", "Los Angeles"]
   ];
 
-  var CONSENT_TEXT = "By sending, you agree that HOPE Therapy Group may store these details and use them to contact you about an appointment.";
+  // The HubSpot form's own consent wording (copied word for word from the live form, Dec 21 2026).
+  var CONSENT_INTRO = "hopetherapygroup.com is committed to protecting and respecting your privacy, and we\u2019ll only use your personal information to administer your account and to provide the products and services you requested from us. From time to time, we would like to contact you about our products and services, as well as other content that may be of interest to you. If you consent to us contacting you for this purpose, please tick below to say how you would like us to contact you:";
+  var COMMS_TEXT = "I agree to receive other communications from hopetherapygroup.com.";
+  var COMMS_SUBSCRIPTION_ID = 332400145;
+  var UNSUB_TEXT = "You can unsubscribe from these communications at any time. For more information on how to unsubscribe, our privacy practices, and how we are committed to protecting and respecting your privacy, please review our Privacy Policy.";
+  var CONSENT_TEXT = "By clicking submit below, you consent to allow hopetherapygroup.com to store and process the personal information submitted above to provide you the content requested.";
   var PRIVACY_URL = "https://www.hopetherapygroup.com/privacy-policy";
   var PHONE_LINK = '<a href="tel:+18583336856">(858) 333-6856</a>';
 
@@ -90,8 +98,10 @@
     var loc = sel(id, "location", "Location", LOCATION);
     var trap = '<div class="hsf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>';
     var send = '<button class="hsf-btn" type="submit">Request an appointment</button>';
-    var note = '<p class="hsf-note">' + CONSENT_TEXT +
-      ' <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy Policy</a></p>';
+    var note = '<div class="hsf-note"><p>' + CONSENT_INTRO + '</p>' +
+      '<label class="hsf-consent"><input type="checkbox" name="hs_comms"> ' + COMMS_TEXT + '</label>' +
+      '<p>' + UNSUB_TEXT.replace("Privacy Policy", '<a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy Policy</a>') + '</p>' +
+      '<p>' + CONSENT_TEXT + '</p></div>';
     var msg = '<p class="hsf-msg" role="alert" hidden></p>';
     var body;
     if (v === "c") {
@@ -196,7 +206,13 @@
     return {
       fields: f,
       context: ctx,
-      legalConsentOptions: { consent: { consentToProcess: true, text: CONSENT_TEXT } }
+      legalConsentOptions: {
+        consent: {
+          consentToProcess: true,
+          text: CONSENT_INTRO + " " + UNSUB_TEXT + " " + CONSENT_TEXT,
+          communications: [{ value: !!(form.querySelector('[name="hs_comms"]') || {}).checked, subscriptionTypeId: COMMS_SUBSCRIPTION_ID, text: COMMS_TEXT }]
+        }
+      }
     };
   }
 
