@@ -22,7 +22,8 @@
     if (!el || !el.querySelector) return;
     for (var i = 0; i < HIDE.length; i++) {
       var w = el.querySelectorAll(".hs_" + HIDE[i]);
-      for (var j = 0; j < w.length; j++) w[j].classList.add("hsf-hidden");
+      // HubSpot draws the form inside an iframe, so page CSS can't reach it: hide inline.
+      for (var j = 0; j < w.length; j++) { w[j].classList.add("hsf-hidden"); w[j].style.display = "none"; }
     }
     // Tick the page's own type of therapy (e.g. Couples on /couples) if nothing is ticked yet.
     var pre = slot.getAttribute("data-help");
@@ -34,6 +35,8 @@
       }
     }
     if (window.hopeFormReady) { try { window.hopeFormReady(el); } catch (e) {} }
+    // Let HubSpot shrink the iframe to the shorter form.
+    try { (el.ownerDocument.defaultView || window).dispatchEvent(new Event("resize")); } catch (e) {}
   }
 
   function create() {
