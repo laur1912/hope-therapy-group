@@ -117,7 +117,9 @@
     } else {
       body = contact + help + send;
     }
-    slot.innerHTML = '<form class="hsf hsf-' + v + '" novalidate data-hope-short="' + v + '">' + trap + body + msg + note + "</form>";
+    // data-hs-do-not-collect: stops HubSpot's "non-HubSpot forms" capture from logging a second,
+    // duplicate submission of this form (seen Dec 21 2026 on the LMR TEST lead).
+    slot.innerHTML = '<form class="hsf hsf-' + v + '" novalidate data-hope-short="' + v + '" data-hs-do-not-collect="true">' + trap + body + msg + note + "</form>";
     var form = slot.querySelector("form");
 
     var pre = slot.getAttribute("data-help");
