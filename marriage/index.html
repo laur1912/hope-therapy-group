@@ -14,6 +14,7 @@
 html{scroll-behavior:smooth;}
 body{margin:0;padding:0;background:#fff;}
 </style>
+<link rel="stylesheet" href="/assets/hope-form.css">
 </head>
 <body>
 <!-- ===== S00 GLOBAL STYLES ===== -->
@@ -87,7 +88,7 @@ body{margin:0;padding:0;background:#fff;}
 <!-- ===== S02 HERO ===== -->
 <style>
 .hope-lp .hope-hero{background:linear-gradient(155deg,#4C97DB 0%,#7A6DE6 48%,#9E60EB 100%);color:#fff;padding:76px 6vw 84px;overflow:hidden;}
-.hope-lp .hope-hero-grid{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:56px;flex-wrap:wrap;}
+.hope-lp .hope-hero-grid{max-width:1160px;margin:0 auto;display:flex;align-items:flex-start;gap:56px;flex-wrap:wrap;}
 .hope-lp .hope-hero-copy{flex:1 1 520px;min-width:280px;}
 .hope-lp .hope-hero-kicker{font-weight:600;font-size:17px;margin:0 0 12px;color:#fff;}
 .hope-lp .hope-hero h1{font-size:46px;line-height:1.14;text-wrap:balance;color:#fff;margin-bottom:20px;letter-spacing:-.5px;}
@@ -137,18 +138,7 @@ body{margin:0;padding:0;background:#fff;}
         <h3>Start marriage counseling</h3>
         <p class="hope-form-sub">Fill out the form and our intake team will contact you.</p>
         <p class="hope-told" hidden><b>You told us:</b> <span></span></p>
-        <div class="hope-form-slot" id="hope-form-slot">
-          <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
-          <script>
-            hbspt.forms.create({
-              portalId: "40846835",
-              formId: "fa436dcb-1af2-41e6-8a47-5df843ba58cf",
-              region: "na1",
-              target: "#hope-form-slot",
-              onFormReady: function(form){ if(window.hopeFormReady){ window.hopeFormReady(form); } }
-            });
-          </script>
-        </div>
+        <div class="hope-form-slot" id="hope-form-slot" data-hope-short-slot data-help="Couples"><noscript><p>Please call our intake line at <a href="tel:+18583336856">(858) 333-6856</a>.</p></noscript></div>
         <p class="hope-form-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke="#5B5670" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#5B5670" stroke-width="1.8"/></svg>Your information is private and confidential.</p>
       </div>
     </div>
@@ -832,18 +822,7 @@ body{margin:0;padding:0;background:#fff;}
         <h3>Start marriage counseling</h3>
         <p class="hope-form-sub">Fill out the form and our intake team will contact you.</p>
         <p class="hope-told" hidden><b>You told us:</b> <span></span></p>
-        <div class="hope-form-slot" id="hope-form-slot-2">
-          <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
-          <script>
-            hbspt.forms.create({
-              portalId: "40846835",
-              formId: "fa436dcb-1af2-41e6-8a47-5df843ba58cf",
-              region: "na1",
-              target: "#hope-form-slot-2",
-              onFormReady: function(form){ if(window.hopeFormReady){ window.hopeFormReady(form); } }
-            });
-          </script>
-        </div>
+        <div class="hope-form-slot" id="hope-form-slot-2" data-hope-short-slot data-help="Couples"><noscript><p>Please call our intake line at <a href="tel:+18583336856">(858) 333-6856</a>.</p></noscript></div>
         <p class="hope-form-foot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke="#5B5670" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#5B5670" stroke-width="1.8"/></svg>Your information is private and confidential.</p>
       </div>
     </div>
@@ -960,5 +939,7 @@ body{margin:0;padding:0;background:#fff;}
   </div>
 </div>
 
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/40846835.js"></script>
+<script src="/assets/hope-form.js" defer></script>
 </body>
 </html>
