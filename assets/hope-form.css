@@ -1,25 +1,11 @@
-/* HOPE short appointment form (see hope-form.js). Brand: Poppins, purple #9048EF, ink #220B43, sun yellow. */
-.hope-lp .hsf{margin:0;}
-.hope-lp .hsf-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end;}
-.hope-lp .hsf-f{display:block;font-size:14px;font-weight:600;color:var(--hp-ink);margin-bottom:14px;line-height:1.4;}
-.hope-lp .hsf-opt{font-weight:400;color:var(--hp-muted);font-size:12.5px;}
-.hope-lp .hsf-f input,.hope-lp .hsf-f select{display:block;width:100%;margin-top:6px;font-family:inherit;font-size:15px;line-height:1.3;padding:12px 14px;border:1.5px solid #D9D3E6;border-radius:10px;background:#fff;color:var(--hp-text);transition:border-color .16s ease,box-shadow .16s ease;}
-.hope-lp .hsf-f select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239048EF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;}
-.hope-lp .hsf-f input:hover,.hope-lp .hsf-f select:hover{border-color:#B79CF2;}
-.hope-lp .hsf-f input:focus,.hope-lp .hsf-f select:focus{outline:none;border-color:var(--hp-purple);box-shadow:0 0 0 3px rgba(144,72,239,.18);}
-.hope-lp .hsf-f input[aria-invalid="true"]{border-color:#C62828;}
-.hope-lp .hsf-btn{display:block;width:100%;margin-top:4px;font-family:inherit;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.02em;padding:15px 20px;border:0;border-radius:10px;cursor:pointer;color:#000;background:linear-gradient(90deg,var(--hp-sun-1),var(--hp-sun-2));transition:transform .18s ease,box-shadow .18s ease;}
-.hope-lp .hsf-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(252,184,14,.45);}
-.hope-lp .hsf-btn:disabled{opacity:.7;cursor:wait;transform:none;box-shadow:none;}
-.hope-lp .hsf-skip,.hope-lp .hsf-back{background:none;border:0;padding:8px 4px 0;margin:0 12px 0 0;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--hp-purple-dk);cursor:pointer;text-decoration:underline;}
-.hope-lp .hsf-count{font-size:13px;font-weight:600;color:var(--hp-purple-dk);margin:0 0 12px;}
-.hope-lp .hsf-msg{font-size:14px;line-height:1.5;background:#FDECEC;color:#8E1B1B;border-radius:10px;padding:10px 14px;margin:12px 0 0;}
-.hope-lp .hsf-msg a{color:inherit;font-weight:700;}
-.hope-lp .hsf-note{font-size:12.5px;line-height:1.5;color:var(--hp-muted);margin:12px 0 0;}
-.hope-lp .hsf-note a{color:var(--hp-purple-dk);}
-.hope-lp .hsf-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;}
-@media (max-width:480px){.hope-lp .hsf-2{grid-template-columns:1fr;}}
-
-.hope-lp .hsf-note p{margin:0 0 8px;}
-.hope-lp .hsf-consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--hp-muted);margin:0 0 8px;}
-.hope-lp .hsf-consent input{margin-top:3px;flex:none;}
+/* Short version of the HubSpot form: optional questions hidden (see hope-form.js). */
+.hope-lp .hope-form-slot .hsf-hidden{display:none!important;}
+/* Two columns for name and contact on wide screens, as on version B. */
+@media (min-width:600px){
+  .hope-lp .hope-form-slot fieldset.form-columns-2 .hs-form-field{width:50%!important;float:left;padding-right:12px;box-sizing:border-box;}
+  .hope-lp .hope-form-slot fieldset.form-columns-2 .hs-form-field + .hs-form-field{padding-right:0;padding-left:12px;}
+}
+.hope-lp .hope-form-slot .inputs-list{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;}
+.hope-lp .hope-form-slot .inputs-list label{font-size:14px;font-weight:500;display:flex;gap:6px;align-items:center;}
+.hope-lp .hope-form-slot .legal-consent-container{font-size:12.5px;line-height:1.5;color:var(--hp-muted);}
+.hope-lp .hope-form-slot .legal-consent-container p{margin:0 0 8px;}
