@@ -23,3 +23,5 @@
 .hope-lp .hsf-note p{margin:0 0 8px;}
 .hope-lp .hsf-consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--hp-muted);margin:0 0 8px;}
 .hope-lp .hsf-consent input{margin-top:3px;flex:none;}
+.hope-lp .hsf-more summary{cursor:pointer;color:var(--hp-purple-dk);font-weight:600;margin:0 0 6px;}
+.hope-lp .hsf-more p{margin:6px 0 8px;}
