@@ -5,14 +5,14 @@
  * https://developers.hubspot.com/docs/api-reference/legacy/marketing/forms/v3-legacy/submit-data-unauthenticated
  * After HubSpot answers 200 the visitor goes to /thank-you, where the Google Ads conversion fires.
  *
- * Versions: A contact fields + "What can we help with?"; B (default since Dec 21) adds insurance and location;
+ * Versions: A (default since Dec 24) contact fields + "What can we help with?"; B (default Dec 21 to 24) adds insurance and location;
  * C is two steps (contact first, optional details second). Preview any version with ?form=a|b|c.
  * To change the live version, edit DEFAULT_VERSION below.
  */
 (function () {
   "use strict";
 
-  var DEFAULT_VERSION = "b"; // Lauren picked B, Dec 21 2026
+  var DEFAULT_VERSION = "a"; // Dec 24 2026: Lauren asked for a shorter form with layout A (was "b" from Dec 21)
 
   var HS = {
     url: "https://api.hsforms.com/submissions/v3/integration/submit/40846835/fa436dcb-1af2-41e6-8a47-5df843ba58cf"
@@ -98,10 +98,13 @@
     var loc = sel(id, "location", "Location", LOCATION);
     var trap = '<div class="hsf-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>';
     var send = '<button class="hsf-btn" type="submit">Request an appointment</button>';
-    var note = '<div class="hsf-note"><p>' + CONSENT_INTRO + '</p>' +
+    // Short note: the opt-in checkbox and the storage consent stay visible; HubSpot's longer privacy wording
+    // sits one tap away under "Privacy details". The full wording is still sent with every submission (see below).
+    var note = '<div class="hsf-note">' +
       '<label class="hsf-consent"><input type="checkbox" name="hs_comms"> ' + COMMS_TEXT + '</label>' +
-      '<p>' + UNSUB_TEXT.replace("Privacy Policy", '<a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy Policy</a>') + '</p>' +
-      '<p>' + CONSENT_TEXT + '</p></div>';
+      '<p>' + CONSENT_TEXT + '</p>' +
+      '<details class="hsf-more"><summary>Privacy details</summary><p>' + CONSENT_INTRO + '</p>' +
+      '<p>' + UNSUB_TEXT.replace("Privacy Policy", '<a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy Policy</a>') + '</p></details></div>';
     var msg = '<p class="hsf-msg" role="alert" hidden></p>';
     var body;
     if (v === "c") {
